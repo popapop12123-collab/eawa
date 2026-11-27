@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MYRUST Launcher — скачать</title>
+<style>
+  :root {
+    --bg: #1b211e;
+    --panel: #242c28;
+    --line: #3a453f;
+    --text: #e8ebe4;
+    --muted: #9aa69d;
+    --accent: #e3b73b;
+    --accent-ink: #1b1604;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Bahnschrift", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+  main {
+    width: 100%;
+    max-width: 520px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 36px 32px 28px;
+  }
+  h1 { margin: 0 0 6px; font-size: 40px; line-height: 1.05; font-weight: 700; letter-spacing: 0.01em; }
+  .sub { margin: 0 0 28px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+  .btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 16px 20px;
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .note { margin: 12px 0 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  dl { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; font-size: 14px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; word-break: break-all; }
+  @media (max-width: 420px) {
+    main { padding: 28px 20px 22px; }
+    h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>MYRUST Launcher</h1>
+  <p class="sub">Установщик для Windows.</p>
+
+  <a class="btn" id="dl" href="MYRUST_LAUNCHER_Setup.exe">Скачать MYRUST_LAUNCHER_Setup.exe</a>
+  <p class="note" id="note"></p>
+
+  <dl>
+    <dt>Файл</dt><dd>MYRUST_LAUNCHER_Setup.exe</dd>
+    <dt>Размер</dt><dd>70,6 МБ (74 064 411 байт)</dd>
+    <dt>SHA-256</dt><dd>7110c1818b1e4be30276b30a077b0c1921acdf8c77d435fee0019106e6f63db4</dd>
+  </dl>
+</main>
+
+<script>
+(function () {
+  var FILE = "MYRUST_LAUNCHER_Setup.exe";
+
+  // Можно задать ссылку вручную, например:
+  // var DOWNLOAD_URL = "https://github.com/ВАШ_НИК/ВАШ_РЕПО/releases/latest/download/MYRUST_LAUNCHER_Setup.exe";
+  var DOWNLOAD_URL = "";
+
+  function pickUrl() {
+    if (DOWNLOAD_URL) return DOWNLOAD_URL;
+    var host = location.hostname;
+    // Страница на GitHub Pages: ник.github.io/репо/  или  ник.github.io
+    if (/\.github\.io$/i.test(host)) {
+      var user = host.split(".")[0];
+      var parts = location.pathname.split("/").filter(Boolean);
+      var repo = (parts.length === 0 || /\.html?$/i.test(parts[0])) ? host : parts[0];
+      return "https://github.com/" + user + "/" + repo + "/releases/latest/download/" + FILE;
+    }
+    // Иначе ищем файл рядом со страницей
+    return FILE;
+  }
+
+  var url = pickUrl();
+  document.getElementById("dl").href = url;
+  document.getElementById("note").textContent =
+    url === FILE
+      ? "Файл " + FILE + " должен лежать в одной папке с этой страницей."
+      : "Файл скачивается с GitHub (раздел Releases).";
+})();
+</script>
+</body>
+</html>
